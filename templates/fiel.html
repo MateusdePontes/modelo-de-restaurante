@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Clientes fiéis{% endblock %}
+{% block body_class %}fiel{% endblock %}
+{% block content %}
+<h1>Programa Fiel</h1>
+<p>Ganhe 1 ponto a cada R$ 1 gasto, em qualquer canal. Quanto mais compra, mais sobe de nível.</p>
+<section class="grade" aria-label="Níveis do programa">
+{% for nome, minimo, vantagem in levels %}
+<article class="card nivel lvl-{{ loop.index0 }}{% if idx == loop.index0 %} atual{% endif %}">
+<h2>{{ nome }}</h2>
+<p class="peq">{{ minimo }}{% if loop.last %} ou mais{% else %} a {{ levels[loop.index][1] - 1 }}{% endif %} pontos</p>
+<p>{{ vantagem }}</p>
+{% if idx == loop.index0 %}<p><b>Seu nível</b></p>{% endif %}
+</article>
+{% endfor %}
+</section>
+{% if user %}
+<section class="card">
+<h2>Olá, {{ user["nome"] }}</h2>
+<p>Você tem <b>{{ user["pontos"] }}</b> pontos e está no nível <b>{{ levels[idx][0] }}</b>.</p>
+<p class="peq">{{ user["email"] }}</p>
+<form method="post" action="{{ url_for('sair') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn sec">Sair</button>
+</form>
+</section>
+{% else %}
+<section class="grade">
+<form class="card" method="post" action="{{ url_for('cadastro') }}">
+<h2>Criar cadastro</h2>
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Nome<input name="nome" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>E-mail<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label>Senha (mínimo 10 caracteres)<input type="password" name="senha" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+<button class="btn">Entrar no programa</button>
+</form>
+<form class="card" method="post" action="{{ url_for('entrar') }}">
+<h2>Já sou cliente</h2>
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>E-mail<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+<label>Senha<input type="password" name="senha" required maxlength="128" autocomplete="current-password"></label>
+<button class="btn sec">Entrar</button>
+</form>
+</section>
+{% endif %}
+{% endblock %}

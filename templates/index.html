@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+<img src="{{ url_for('static', filename='logo.svg') }}" alt="Logotipo do Raiz" width="120" height="120">
+<div>
+<h1>Raiz | Cozinha brasileira contemporânea</h1>
+<p>Ingredientes brasileiros em pratos autorais, para salão, retirada e delivery.</p>
+<p class="peq">Terça a domingo, das 11h às 23h. Rua das Palmeiras, 120, centro (endereço fictício).</p>
+<a class="btn" href="{{ url_for('fiel') }}">Conhecer o programa Fiel</a>
+</div>
+</section>
+<section>
+<h2>Mais vendidos da semana</h2>
+<ol class="top">{% for nome in top5 %}<li>{{ nome }}</li>{% endfor %}</ol>
+</section>
+<section>
+<h2>Cardápio</h2>
+{% for categoria, itens in menu.items() %}
+<h3>{{ categoria }}</h3>
+<ul class="pratos">{% for nome, preco in itens %}<li><span>{{ nome }}</span><b>R$ {{ preco }}</b></li>{% endfor %}</ul>
+{% endfor %}
+</section>
+{% endblock %}

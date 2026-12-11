@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Início{% endblock %} | Raiz</title>
+<link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<header class="topo">
+<a class="marca" href="{{ url_for('index') }}"><img src="{{ url_for('static', filename='logo.svg') }}" alt="" width="36" height="36">Raiz</a>
+<nav>
+<a href="{{ url_for('index') }}">Cardápio</a>
+<a href="{{ url_for('fiel') }}">Clientes fiéis</a>
+<button id="tema" type="button" aria-label="Alternar entre tema claro e escuro">◐</button>
+</nav>
+</header>
+<main>
+{% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="aviso {{ cat }}" role="status">{{ msg }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+<footer>Raiz é um restaurante fictício. Nomes, preços e dados são exemplos.</footer>
+</body>
+</html>
