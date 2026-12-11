@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Raiz: mapa do restaurante</title>
+<meta name="claude:search" content="Mapa mental do restaurante fictício Raiz, de cozinha brasileira contemporânea. Reúne cardápio, mais vendidos, programa Fiel, salão, mesas, estoque, retirada, motoboys e central de ajuda, mais três telas de exemplo do site. Parecido com um quadro do Miro.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fff;--fg:#1a1a1a;--mut:#555;--line:#bdbdbd;--y:#fff1b0;--yb:#fffbea;--b:#c5dafe;--bb:#eef3ff;--g:#acefc8;--gb:#e7f7ee;--ink:#1a1a1a;--onink:#fff;--card:#fff;--p:#e4defb;--pd:#6a4fd8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14161a;--fg:#f2f2f2;--mut:#b5b8bd;--line:#3a3d44;--y:#6b5a12;--yb:#26230f;--b:#27467a;--bb:#18243b;--g:#1e6b45;--gb:#13261c;--ink:#f2f2f2;--onink:#14161a;--card:#1d2026;--p:#3a3270;--pd:#b6a8ff}}
+:root[data-theme="dark"]{--bg:#14161a;--fg:#f2f2f2;--mut:#b5b8bd;--line:#3a3d44;--y:#6b5a12;--yb:#26230f;--b:#27467a;--bb:#18243b;--g:#1e6b45;--gb:#13261c;--ink:#f2f2f2;--onink:#14161a;--card:#1d2026;--p:#3a3270;--pd:#b6a8ff}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 56px}
+.root{background:var(--ink);color:var(--onink);border-radius:12px;padding:18px 22px;text-align:center;font-size:1.35rem;font-weight:700}
+.root small{display:block;font-weight:400;font-size:.8rem;opacity:.75}
+.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 20px;margin:12px 0 0;font-size:.95rem}
+.intro p,.c p{margin:.25em 0}
+.stem{width:2px;height:28px;background:var(--line);margin:0 auto}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:28px}
+.c{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--bd)}
+.c h2{margin:0;padding:14px 16px;font-size:1.1rem;text-align:center;background:var(--hd)}
+.c div{padding:14px 18px 18px;font-size:.93rem}
+.c b{font-weight:650}
+.c span.m{color:var(--mut)}
+.y{--hd:var(--y);--bd:var(--yb)}.bl{--hd:var(--b);--bd:var(--bb)}.g{--hd:var(--g);--bd:var(--gb)}
+h3{font-size:1.5rem;margin:44px 0 4px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px}
+figure{margin:0}
+figcaption{font-size:.88rem;color:var(--mut);margin-bottom:8px}
+.scr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:.82rem}
+.nav{display:flex;justify-content:space-between;align-items:center;font-weight:700;margin-bottom:10px}
+.nav span{font-weight:400;color:var(--mut);font-size:.75rem}
+.ban{background:var(--y);border-radius:8px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.btn{background:var(--ink);color:var(--onink);border-radius:6px;padding:4px 10px;font-size:.75rem;font-weight:600;white-space:nowrap}
+.btn.gr{background:var(--g);color:var(--fg)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--line);border-radius:99px;padding:1px 9px;font-size:.72rem}
+.chip.on{background:var(--y);border-color:var(--y);font-weight:600}
+.dish{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dish div{background:var(--yb);border-radius:8px;padding:8px}
+.dish i{display:inline-block;font-style:normal;font-size:.66rem;font-weight:700;background:var(--y);border-radius:4px;padding:0 5px}
+.dish strong{display:block}
+.dish em{font-style:normal;font-weight:700}
+.ord{background:var(--gb);border-radius:8px;padding:8px 10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord i{font-style:normal;font-size:.66rem;font-weight:700;background:var(--g);border-radius:4px;padding:0 5px}
+.side{background:var(--gb);border-radius:8px;padding:10px;margin-top:10px}
+.side big{font-size:1.5rem;font-weight:700;display:block}
+.side .btn{display:block;text-align:center;margin-top:6px}
+.pts{background:var(--p);border-radius:8px;padding:10px 12px}
+.pts big{font-size:1.6rem;font-weight:700}
+.bar{height:8px;border-radius:99px;background:var(--card);margin:6px 0 4px;overflow:hidden}
+.bar u{display:block;height:100%;width:62%;background:var(--pd)}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.lv div{background:var(--bb);border-radius:8px;padding:8px}
+.lv .cur{background:var(--p);outline:2px solid var(--pd)}
+.lv strong{display:block}
+</style>
+</head>
+<body>
+<main>
+<div class="root">RAIZ | Cozinha brasileira contemporânea<small>Mapa do restaurante</small></div>
+<div class="intro">
+<p><b>Modelo fictício:</b> o Raiz não existe. Nomes, endereço, preços, metas e dados são exemplos.</p>
+<p><b>Proposta:</b> ingredientes brasileiros em pratos autorais, para salão, retirada e delivery.</p>
+<p><b>Público:</b> famílias, casais e profissionais do centro, de 25 a 55 anos.</p>
+<p><b>Funcionamento:</b> terça a domingo, das 11h às 23h, com cozinha própria.</p>
+<p><b>Canais:</b> salão, retirada no balcão e delivery com motoboys próprios.</p>
+<p><b>Meta:</b> ticket médio de R$ 78 e 35% dos clientes no programa Fiel.</p>
+</div>
+<div class="stem"></div>
+
+<div class="row">
+<section class="c y"><h2>Cardápio</h2><div>
+<p><b>Entradas:</b> pastel de angu com queijo R$ 28, bolinho de feijoada R$ 32</p>
+<p><b>Pratos:</b> moqueca de peixe branco R$ 89, feijoada da casa R$ 74, baião de dois com carne de sol R$ 68, risoto de abóbora com camarão R$ 82</p>
+<p><b>Sobremesas:</b> pudim de leite R$ 24, brigadeiro de pistache R$ 26</p>
+<p><b>Bebidas:</b> caipirinhas R$ 28, sucos naturais R$ 14, cervejas artesanais R$ 22</p>
+<p><b>Opções:</b> vegetariano, sem glúten e porção infantil</p>
+<p><b>Gestão:</b> ficha técnica e custo por prato</p></div></section>
+<section class="c y"><h2>Mais vendidos e recomendações</h2><div>
+<p><b>Top 5 da semana (exemplo):</b></p>
+<p>1. Moqueca de peixe branco<br>2. Feijoada da casa<br>3. Pastel de angu com queijo<br>4. Baião de dois com carne de sol<br>5. Pudim de leite</p>
+<p><b>Recomendações:</b> sugestão do chef, combo casal por R$ 169 e “quem pediu este também pediu” no cardápio digital</p>
+<p><b>Uso:</b> destaque no site e no app, e meta de estoque dos itens líderes</p></div></section>
+<section class="c y"><h2>Clientes fiéis: programa Fiel</h2><div>
+<p><b>Cadastro:</b> celular ou CPF, no salão ou no site</p>
+<p><b>Pontos:</b> 1 ponto a cada R$ 1 gasto, em qualquer canal</p>
+<p><b>Broto (0 a 499):</b> sobremesa no aniversário</p>
+<p><b>Raiz (500 a 1.999):</b> 5% de cashback, 10% de desconto em pratos selecionados e prioridade nas reservas</p>
+<p><b>Árvore (2.000 ou mais):</b> 10% de cashback, 20% de desconto em pratos selecionados e mesa garantida</p>
+<p><b>Regra:</b> quanto mais compra, mais sobe de nível e mais descontos libera</p></div></section>
+</div>
+
+<div class="row">
+<section class="c bl"><h2>Local do restaurante</h2><div>
+<p><b>Endereço (fictício):</b> Rua das Palmeiras, 120, centro</p>
+<p><b>Área total:</b> 320 m²</p>
+<p><b>Salão:</b> 90 lugares, com varanda coberta para 20</p>
+<p><b>Cozinha:</b> estações de grelha, fogão, frios e sobremesas</p>
+<p><b>Bar:</b> balcão com 8 banquetas</p>
+<p><b>Apoio:</b> banheiros acessíveis, vestiário da equipe e área de lixo</p>
+<p><b>Fluxo:</b> entrada de insumos pelos fundos e saída de pedidos pela lateral</p></div></section>
+<section class="c bl"><h2>Mesas e reservas</h2><div>
+<p><b>Mesas:</b> 10 de 2 lugares, 12 de 4, 5 de 6 e 1 de 10 para grupos</p>
+<p><b>Reservadas:</b> 8 mesas fixas, sendo 6 para reserva online e 2 para clientes Árvore</p>
+<p><b>Canais:</b> site, app, WhatsApp e telefone</p>
+<p><b>Regras:</b> tolerância de 15 min, confirmação 2h antes e sinal de R$ 30 por pessoa em grupos acima de 8</p>
+<p><b>Mapa do salão:</b> status livre, reservada, ocupada e conta pedida</p>
+<p><b>Lista de espera:</b> aviso por mensagem</p></div></section>
+<section class="c bl"><h2>Local de estoque</h2><div>
+<p><b>Áreas:</b> câmara fria (carnes e peixes), câmara de congelados, estoque seco, hortifrúti e adega</p>
+<p><b>Embalagens:</b> prateleira própria para delivery, perto da retirada</p>
+<p><b>Controle:</b> método PEPS, etiqueta de validade e contagem semanal</p>
+<p><b>Mínimo:</b> alerta de reposição por item, calculado pelos mais vendidos</p>
+<p><b>Compras:</b> pedido a fornecedores locais às segundas e quintas</p>
+<p><b>Perdas:</b> registro diário e meta abaixo de 3%</p></div></section>
+</div>
+
+<div class="row">
+<section class="c g"><h2>Página dos motoboys</h2><div>
+<p><b>Acesso:</b> página exclusiva com login por celular, só para entregadores cadastrados</p>
+<p><b>Pedidos:</b> lista de pedidos prontos, com bairro, distância e valor da corrida</p>
+<p><b>Status:</b> aceito, retirado, a caminho e entregue, com um toque</p>
+<p><b>Rota:</b> endereço do cliente com link para o mapa</p>
+<p><b>Ganhos:</b> total do dia, da semana e bônus por horário de pico</p>
+<p><b>Suporte:</b> botão de contato direto com a cozinha e a gerência</p></div></section>
+<section class="c g"><h2>Local de retirada</h2><div>
+<p><b>Local:</b> porta lateral, com balcão coberto e fora do fluxo do salão</p>
+<p><b>Prateleiras:</b> numeradas por pedido, com sacolas lacradas</p>
+<p><b>Conferência:</b> código do pedido lido na entrega ao motoboy</p>
+<p><b>Itens mais vendidos:</b> pré-embalados nos horários de pico para sair mais rápido</p>
+<p><b>Tempo meta:</b> pedido pronto até a retirada em até 3 min</p>
+<p><b>Clientes:</b> retirada no balcão também por aqui, com fila separada</p></div></section>
+<section class="c g"><h2>Central de ajuda</h2><div>
+<p><b>Para clientes:</b> pedido atrasado, pagamento, reserva, pontos Fiel e alergias</p>
+<p><b>Para motoboys:</b> cadastro, repasse de ganhos, acidentes e pedido não encontrado</p>
+<p><b>Canais:</b> chat no site e no app, WhatsApp e telefone</p>
+<p><b>Prazos:</b> primeira resposta em até 5 min no horário de funcionamento</p>
+<p><b>Autoatendimento:</b> perguntas frequentes e status do pedido em tempo real</p>
+<p><b>Escalonamento:</b> atendente, gerente de turno e proprietário</p></div></section>
+</div>
+
+<h3>Páginas do restaurante</h3>
+<p class="sub">Três telas de exemplo, redesenhadas a partir da imagem original. Os valores dentro das telas são fictícios.</p>
+<div class="shots">
+<figure><figcaption><b>Cardápio</b> mostra pratos, preços e mais vendidos.</figcaption>
+<div class="scr"><div class="nav">Raiz <span>Cardápio · Reservas · Fiel</span></div>
+<div class="ban">Cardápio <span class="btn">Pedir agora</span></div>
+<div class="chips"><span class="chip on">Mais vendidos</span><span class="chip">Entradas</span><span class="chip">Pratos</span><span class="chip">Sobremesas</span><span class="chip">Bebidas</span></div>
+<div class="dish">
+<div><i>Mais pedido</i><strong>Moqueca de peixe branco</strong><em>R$ 89</em></div>
+<div><i>Mais pedido</i><strong>Feijoada da casa</strong><em>R$ 74</em></div>
+<div><i>Mais pedido</i><strong>Pastel de angu com queijo</strong><em>R$ 28</em></div>
+<div><i>Mais pedido</i><strong>Baião de dois com carne de sol</strong><em>R$ 68</em></div>
+<div><i>Prato</i><strong>Risoto de abóbora com camarão</strong><em>R$ 82</em></div>
+<div><i>Entrada</i><strong>Bolinho de feijoada</strong><em>R$ 32</em></div>
+<div><i>Sobremesa</i><strong>Pudim de leite</strong><em>R$ 24</em></div>
+<div><i>Bebida</i><strong>Caipirinha</strong><em>R$ 28</em></div>
+</div></div></figure>
+
+<figure><figcaption><b>Motoboys</b> usa pedidos prontos e retirada.</figcaption>
+<div class="scr"><div class="nav">Raiz Entregadores <span>Ganhos · Ajuda</span></div>
+<p style="margin:0 0 8px;font-weight:600">Pedidos prontos para retirada</p>
+<div class="ord"><span><i>Pronto</i><br><b>Pedido 214</b> · Centro · 1,2 km · R$ 9</span><span class="btn">Aceitar</span></div>
+<div class="ord"><span><i>Pronto</i><br><b>Pedido 215</b> · Jardim · 2,8 km · R$ 13</span><span class="btn">Aceitar</span></div>
+<div class="ord"><span><i>A caminho</i><br><b>Pedido 211</b> · Vila Nova · 3,5 km · R$ 15</span><span class="btn">Entregue</span></div>
+<div class="side"><span>Ganhos de hoje</span><big>R$ 148</big><span class="btn">Falar com a cozinha</span><span class="btn gr">Falar com a gerência</span></div>
+</div></figure>
+
+<figure><figcaption><b>Clientes fiéis</b> usa pontos, níveis e descontos.</figcaption>
+<div class="scr"><div class="nav">Raiz Fiel <span>Resgatar · Extrato</span></div>
+<div class="pts"><big>1.240</big> pontos<div class="bar"><u></u></div><span style="font-size:.75rem">Faltam 760 pontos para o nível Árvore</span></div>
+<div class="lv">
+<div><strong>Broto</strong>0 a 499<br>Sobremesa no aniversário</div>
+<div class="cur"><strong>Raiz · seu nível</strong>500 a 1.999<br>5% de cashback, 10% em pratos selecionados</div>
+<div><strong>Árvore</strong>2.000 ou mais<br>10% de cashback, 20% em pratos selecionados</div>
+</div>
+<p style="margin:0;font-size:.78rem" class="m">No nível Raiz você tem prioridade nas reservas. No Árvore, a mesa é garantida.</p>
+</div></figure>
+</div>
+</main>
+</body>
+</html>
