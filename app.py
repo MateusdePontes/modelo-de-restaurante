@@ -7,6 +7,7 @@ from collections import defaultdict
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+from cardapio import cardapio
 
 PROD = os.environ.get("RAIZ_ENV") == "production"
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raiz.db")
@@ -23,17 +24,6 @@ app.config.update(
 if not app.config["SECRET_KEY"]:
     raise RuntimeError("Defina a variável SECRET_KEY em produção.")
 
-MENU = {
-    "Entradas": [("Pastel de angu com queijo", 28), ("Bolinho de feijoada", 32)],
-    "Pratos": [
-        ("Moqueca de peixe branco", 89),
-        ("Feijoada da casa", 74),
-        ("Baião de dois com carne de sol", 68),
-        ("Risoto de abóbora com camarão", 82),
-    ],
-    "Sobremesas": [("Pudim de leite", 24), ("Brigadeiro de pistache", 26)],
-    "Bebidas": [("Caipirinha", 28), ("Suco natural", 14), ("Cerveja artesanal", 22)],
-}
 TOP5 = [
     "Moqueca de peixe branco",
     "Feijoada da casa",
@@ -120,7 +110,7 @@ def security_headers(resp):
 
 @app.get("/")
 def index():
-    return render_template("index.html", menu=MENU, top5=TOP5)
+    return render_template("index.html", menu=cardapio(), top5=TOP5)
 
 
 @app.get("/fiel")

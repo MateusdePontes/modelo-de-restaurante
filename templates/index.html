@@ -15,9 +15,29 @@
 </section>
 <section>
 <h2>Cardápio</h2>
+<div class="filtros" role="group" aria-label="Filtros do cardápio">
+<button type="button" class="chip ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+<button type="button" class="chip" data-filtro="vegetariano" aria-pressed="false">Vegetariano</button>
+<button type="button" class="chip" data-filtro="sem-gluten" aria-pressed="false">Sem glúten</button>
+<button type="button" class="chip" data-filtro="infantil" aria-pressed="false">Porção infantil</button>
+</div>
 {% for categoria, itens in menu.items() %}
+<section class="cat">
 <h3>{{ categoria }}</h3>
-<ul class="pratos">{% for nome, preco in itens %}<li><span>{{ nome }}</span><b>R$ {{ preco }}</b></li>{% endfor %}</ul>
+<ul class="vitrine">
+{% for p in itens %}
+<li class="prato" data-tags="{{ p.tags }}">
+<img src="{{ url_for('static', filename=p.foto) }}" alt="{{ p.nome }}" width="400" height="300" loading="lazy">
+<div class="info">
+<h4>{{ p.nome }}</h4>
+{% for r in p.rotulos %}<span class="tag">{{ r }}</span>{% endfor %}
+<b class="preco">R$ {{ p.preco }}</b>
+</div>
+</li>
 {% endfor %}
+</ul>
+</section>
+{% endfor %}
+<p class="peq">Filtros de exemplo. Em caso de alergia, <a href="{{ url_for('ajuda') }}">fale com a central de ajuda</a> antes de pedir.</p>
 </section>
 {% endblock %}
