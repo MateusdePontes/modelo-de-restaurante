@@ -11,6 +11,7 @@ from flask import Flask, abort, flash, g, redirect, render_template, request, se
 from werkzeug.security import check_password_hash, generate_password_hash
 
 from cardapio import cardapio
+from entregas import registrar
 
 PROD = os.environ.get("RAIZ_ENV") == "production"
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raiz.db")
@@ -267,6 +268,7 @@ def admin_lancar():
     return redirect(url_for("admin_pontos"))
 
 
+registrar(app, db, limited, admin_required)
 init_db()
 
 if __name__ == "__main__":

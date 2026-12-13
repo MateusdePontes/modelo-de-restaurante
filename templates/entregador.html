@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Entregadores{% endblock %}
+{% block body_class %}fiel{% endblock %}
+{% block content %}
+<h1>Raiz Entregadores</h1>
+{% if not eu %}
+<form class="card" method="post" action="{{ url_for('entregador_entrar') }}">
+<h2>Entrar</h2>
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Celular (com DDD)<input name="celular" type="tel" required inputmode="tel" maxlength="20" autocomplete="username"></label>
+<label>Senha<input type="password" name="senha" required maxlength="128" autocomplete="current-password"></label>
+<button class="btn">Entrar</button>
+<p class="peq">Acesso só para entregadores cadastrados. Para se cadastrar, fale com a <a href="{{ url_for('ajuda') }}">central de ajuda</a>.</p>
+</form>
+{% else %}
+<p>Olá, <b>{{ eu["nome"] }}</b>.</p>
+<h2>Ganhos</h2>
+<section class="grade" aria-label="Ganhos">
+<article class="card"><h3>Hoje</h3><p><b>R$ {{ ganhos_hoje.total|reais }}</b></p><p class="peq">{{ ganhos_hoje.qtd }} {{ "entrega" if ganhos_hoje.qtd == 1 else "entregas" }}, R$ {{ ganhos_hoje.bonus|reais }} de bônus</p></article>
+<article class="card"><h3>Esta semana</h3><p><b>R$ {{ ganhos_semana.total|reais }}</b></p><p class="peq">{{ ganhos_semana.qtd }} {{ "entrega" if ganhos_semana.qtd == 1 else "entregas" }}, R$ {{ ganhos_semana.bonus|reais }} de bônus</p></article>
+</section>
+<p class="peq">{{ regra_bonus }}</p>
+
+<h2>Minhas entregas</h2>
+<section class="grade">
+{% for p in meus %}
+<article class="card">
+<h3>Pedido #{{ p["id"] }} <span class="tag">{{ ROTULOS[p["status"]] }}</span></h3>
+<p>{{ p["bairro"] }} · {{ p["distancia_m"]|km }} km · R$ {{ p["valor_centavos"]|reais }}</p>
+<p><a href="https://www.google.com/maps/search/?api=1&query={{ (p['endereco'] ~ ', ' ~ p['bairro'])|urlencode }}" target="_blank" rel="noopener noreferrer">{{ p["endereco"] }} (abrir no mapa)</a></p>
+<form method="post" action="{{ url_for('entregador_status', pid=p['id']) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="de" value="{{ p['status'] }}">
+<button class="btn">{{ BOTOES[p["status"]] }}</button>
+</form>
+</article>
+{% else %}
+<p class="peq">Você não tem entregas em andamento.</p>
+{% endfor %}
+</section>
+
+<h2>Pedidos prontos</h2>
+<section class="grade">
+{% for p in prontos %}
+<article class="card">
+<h3>Pedido #{{ p["id"] }}</h3>
+<p>{{ p["bairro"] }} · {{ p["distancia_m"]|km }} km · R$ {{ p["valor_centavos"]|reais }}</p>
+<form method="post" action="{{ url_for('entregador_status', pid=p['id']) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<input type="hidden" name="de" value="pronto">
+<button class="btn">{{ BOTOES["pronto"] }}</button>
+</form>
+</article>
+{% else %}
+<p class="peq">Nenhum pedido pronto agora.</p>
+{% endfor %}
+</section>
+
+<h2>Suporte</h2>
+<section class="grade">
+{% if cozinha %}<a class="btn" href="tel:{{ cozinha }}">Ligar para a cozinha</a>{% else %}<button class="btn" type="button" disabled>Cozinha: número não configurado</button>{% endif %}
+{% if gerencia %}<a class="btn" href="tel:{{ gerencia }}">Ligar para a gerência</a>{% else %}<button class="btn" type="button" disabled>Gerência: número não configurado</button>{% endif %}
+</section>
+
+<h2>Trocar senha</h2>
+<form class="card" method="post" action="{{ url_for('entregador_senha') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Senha atual<input type="password" name="atual" required maxlength="128" autocomplete="current-password"></label>
+<label>Nova senha (mínimo 10 caracteres)<input type="password" name="nova" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+<label>Repita a nova senha<input type="password" name="repetir" required minlength="10" maxlength="128" autocomplete="new-password"></label>
+<button class="btn sec">Alterar senha</button>
+</form>
+
+<form method="post" action="{{ url_for('entregador_sair') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn sec">Sair</button>
+</form>
+{% endif %}
+{% endblock %}
