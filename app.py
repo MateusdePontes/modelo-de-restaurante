@@ -191,6 +191,11 @@ def sair():
     return redirect(url_for("index"))
 
 
+@app.get("/ajuda")
+def ajuda():
+    return render_template("ajuda.html")
+
+
 init_db()
 
 if __name__ == "__main__":

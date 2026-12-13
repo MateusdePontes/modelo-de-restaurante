@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Central de ajuda{% endblock %}
+{% block body_class %}fiel{% endblock %}
+{% block content %}
+<h1>Central de ajuda</h1>
+<p>Encontre respostas rápidas ou fale com a gente. A primeira resposta vem em até 5 minutos, de terça a domingo, das 11h às 23h.</p>
+
+<section class="grade" aria-label="Canais de atendimento">
+<article class="card"><h2>Chat</h2><p>No site e no app.</p></article>
+<article class="card"><h2>WhatsApp</h2><p>Mensagem direto com o atendimento.</p></article>
+<article class="card"><h2>Telefone</h2><p>Ligue para o restaurante.</p></article>
+</section>
+
+<h2>Para clientes</h2>
+<details>
+<summary>Meu pedido está atrasado, o que fazer?</summary>
+<p>Fale com a gente por um dos canais acima e informe o número do pedido. Se o caso não for resolvido, ele sobe do atendente para o gerente de turno e, por fim, para o proprietário.</p>
+</details>
+<details>
+<summary>Como funciona a reserva de mesa?</summary>
+<p>A reserva pode ser feita por site, app, WhatsApp ou telefone. A tolerância de atraso é de 15 minutos, a confirmação é feita 2 horas antes e grupos acima de 8 pessoas pagam um sinal de R$ 30 por pessoa. Clientes do nível Árvore têm mesa garantida.</p>
+</details>
+<details>
+<summary>Como ganho pontos no programa Fiel?</summary>
+<p>Você ganha 1 ponto a cada R$ 1 gasto, em qualquer canal. Os níveis são Broto (0 a 499 pontos), Raiz (500 a 1.999) e Árvore (2.000 ou mais). Veja as vantagens de cada um na <a href="{{ url_for('fiel') }}">página dos clientes fiéis</a>.</p>
+</details>
+<details>
+<summary>Tenho alergia ou restrição alimentar. E agora?</summary>
+<p>O cardápio tem opções vegetarianas, sem glúten e porção infantil. Antes de pedir, fale com a central de ajuda sobre sua alergia, para a cozinha ser avisada.</p>
+</details>
+<details>
+<summary>Tive um problema com o pagamento.</summary>
+<p>Fale com a central de ajuda por um dos canais acima e informe o número do pedido.</p>
+</details>
+
+<h2>Para motoboys</h2>
+<details>
+<summary>Como me cadastro como entregador?</summary>
+<p>O cadastro é feito pela central de ajuda. Depois dele, você entra na página exclusiva dos motoboys com login pelo celular.</p>
+</details>
+<details>
+<summary>Onde vejo meus ganhos e o repasse?</summary>
+<p>Na página dos motoboys você vê o total do dia, o da semana e os bônus por horário de pico. Para dúvidas sobre o repasse, fale com a central de ajuda.</p>
+</details>
+<details>
+<summary>Não encontrei o pedido na retirada.</summary>
+<p>Confira o número da prateleira e o código do pedido, que é lido na entrega ao motoboy. Se ainda não achar, use o botão de contato direto com a cozinha na página dos motoboys.</p>
+</details>
+<details>
+<summary>Sofri um acidente durante a entrega.</summary>
+<p>Se houver pessoas feridas, ligue primeiro para o SAMU (192). Depois avise a gerência pelo botão de contato direto, para o restaurante te dar suporte.</p>
+</details>
+{% endblock %}

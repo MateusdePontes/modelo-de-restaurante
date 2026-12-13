@@ -32,3 +32,7 @@ input{display:block;width:100%;min-height:44px;margin-top:.25rem;padding:.5rem .
 .aviso{padding:.75rem 1rem;border-radius:8px;border:2px solid currentColor;font-weight:600}
 .aviso.erro{color:var(--erro)}.aviso.ok{color:var(--ok)}
 footer{padding:1.5rem 1rem;text-align:center;font-size:.85rem;color:var(--mudo)}
+details{background:var(--card);border:1px solid var(--borda);border-radius:12px;margin-bottom:.75rem}
+summary{min-height:44px;padding:.75rem 1.25rem;font-weight:600;cursor:pointer}
+details[open] summary{border-bottom:1px solid var(--borda)}
+details p{margin:0;padding:.9rem 1.25rem}

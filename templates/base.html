@@ -15,7 +15,7 @@
 <a href="{{ url_for('index') }}">Cardápio</a>
 <a href="{{ url_for('fiel') }}">Clientes fiéis</a>
 <button id="tema" type="button" aria-label="Alternar entre tema claro e escuro">◐</button>
-</nav>
+</nav><a href="{{ url_for('ajuda') }}">Ajuda</a>
 </header>
 <main>
 {% for cat, msg in get_flashed_messages(with_categories=true) %}<p class="aviso {{ cat }}" role="status">{{ msg }}</p>{% endfor %}
