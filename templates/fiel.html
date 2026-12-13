@@ -17,7 +17,16 @@
 {% if user %}
 <section class="card">
 <h2>Olá, {{ user["nome"] }}</h2>
-<p>Você tem <b>{{ user["pontos"] }}</b> pontos e está no nível <b>{{ levels[idx][0] }}</b>.</p>
+<p>Você tem <b>{{ "{:,}".format(user["pontos"])|replace(",", ".") }}</b> pontos e está no nível <b>{{ levels[idx][0] }}</b>.</p>
+{% if idx < levels|length - 1 %}
+{% set base = levels[idx][1] %}
+{% set proximo = levels[idx + 1] %}
+{% set pct = ((user["pontos"] - base) * 100 / (proximo[1] - base))|int %}
+<progress value="{{ user['pontos'] - base }}" max="{{ proximo[1] - base }}" aria-label="Progresso até o nível {{ proximo[0] }}">{{ pct }}%</progress>
+<p class="peq">Faltam {{ "{:,}".format(proximo[1] - user["pontos"])|replace(",", ".") }} pontos para o nível {{ proximo[0] }} ({{ pct }}% do caminho).</p>
+{% else %}
+<p>Você chegou ao nível mais alto. Obrigado por ser cliente fiel!</p>
+{% endif %}
 <p class="peq">{{ user["email"] }}</p>
 <form method="post" action="{{ url_for('sair') }}">
 <input type="hidden" name="csrf" value="{{ csrf_token() }}">
