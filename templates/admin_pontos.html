@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Lançar pontos{% endblock %}
+{% block body_class %}fiel{% endblock %}
+{% block content %}
+<h1>Lançar pontos</h1>
+<p>Informe o e-mail do cliente e o valor da compra. Cada R$ 1 vale 1 ponto, e os centavos não contam.</p>
+<form class="card" method="post" action="{{ url_for('admin_lancar') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>E-mail do cliente<input type="email" name="email" required maxlength="254" autocomplete="off"></label>
+<label>Valor da compra (R$)<input name="valor" required inputmode="decimal" pattern="[0-9]+([.,][0-9]{1,2})?" maxlength="10" placeholder="89,90" autocomplete="off"></label>
+<button class="btn">Lançar pontos</button>
+</form>
+<h2>Últimos lançamentos</h2>
+{% if recentes %}
+<div class="tabela">
+<table>
+<thead><tr><th>Quando</th><th>Cliente</th><th>Compra</th><th>Pontos</th></tr></thead>
+<tbody>
+{% for r in recentes %}<tr><td>{{ r.quando }}</td><td>{{ r.nome }}</td><td>R$ {{ r.valor }}</td><td>{{ r.pontos }}</td></tr>{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="peq">Nenhum lançamento ainda.</p>
+{% endif %}
+{% endblock %}

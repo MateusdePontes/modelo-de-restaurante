@@ -4,9 +4,12 @@ import secrets
 import sqlite3
 import time
 from collections import defaultdict
+from decimal import Decimal
+from functools import wraps
 
 from flask import Flask, abort, flash, g, redirect, render_template, request, session, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
+
 from cardapio import cardapio
 
 PROD = os.environ.get("RAIZ_ENV") == "production"
@@ -37,6 +40,7 @@ LEVELS = [
     ("Árvore", 2000, "10% de cashback, 20% de desconto em pratos selecionados e mesa garantida"),
 ]
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$")
+VALOR_RE = re.compile(r"^[0-9]{1,5}([.,][0-9]{1,2})?$")
 DUMMY_HASH = generate_password_hash("senha-falsa-para-igualar-o-tempo")
 HITS = defaultdict(list)
 
@@ -75,6 +79,14 @@ def init_db():
             "id INTEGER PRIMARY KEY, nome TEXT NOT NULL, email TEXT NOT NULL UNIQUE, "
             "senha_hash TEXT NOT NULL, pontos INTEGER NOT NULL DEFAULT 0, criado_em INTEGER NOT NULL)"
         )
+        colunas = [linha[1] for linha in conn.execute("PRAGMA table_info(clientes)")]
+        if "admin" not in colunas:
+            conn.execute("ALTER TABLE clientes ADD COLUMN admin INTEGER NOT NULL DEFAULT 0")
+        conn.execute(
+            "CREATE TABLE IF NOT EXISTS compras ("
+            "id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id), "
+            "valor_centavos INTEGER NOT NULL, pontos INTEGER NOT NULL, criado_em INTEGER NOT NULL)"
+        )
 
 
 def csrf_token():
@@ -108,6 +120,35 @@ def security_headers(resp):
     return resp
 
 
+def current_user():
+    if not session.get("uid"):
+        return None
+    return db().execute(
+        "SELECT id, nome, email, pontos, admin FROM clientes WHERE id = ?", (session["uid"],)
+    ).fetchone()
+
+
+def admin_required(view):
+    @wraps(view)
+    def wrapper(*args, **kwargs):
+        user = current_user()
+        if not user or not user["admin"]:
+            abort(404)
+        return view(*args, **kwargs)
+
+    return wrapper
+
+
+def parse_valor(texto):
+    texto = texto.strip()
+    if not VALOR_RE.match(texto):
+        return None
+    valor = Decimal(texto.replace(",", "."))
+    if Decimal("0.01") <= valor <= Decimal("10000"):
+        return valor
+    return None
+
+
 @app.get("/")
 def index():
     return render_template("index.html", menu=cardapio(), top5=TOP5)
@@ -115,11 +156,7 @@ def index():
 
 @app.get("/fiel")
 def fiel():
-    user = None
-    if session.get("uid"):
-        user = db().execute(
-            "SELECT nome, email, pontos FROM clientes WHERE id = ?", (session["uid"],)
-        ).fetchone()
+    user = current_user()
     idx = level_index(user["pontos"]) if user else None
     return render_template("fiel.html", user=user, levels=LEVELS, idx=idx)
 
@@ -184,6 +221,50 @@ def sair():
 @app.get("/ajuda")
 def ajuda():
     return render_template("ajuda.html")
+
+
+@app.get("/admin/pontos")
+@admin_required
+def admin_pontos():
+    linhas = db().execute(
+        "SELECT c.valor_centavos, c.pontos, c.criado_em, k.nome FROM compras c "
+        "JOIN clientes k ON k.id = c.cliente_id ORDER BY c.id DESC LIMIT 10"
+    ).fetchall()
+    recentes = [
+        {
+            "quando": time.strftime("%d/%m %H:%M", time.localtime(linha["criado_em"])),
+            "nome": linha["nome"],
+            "valor": "{:.2f}".format(linha["valor_centavos"] / 100).replace(".", ","),
+            "pontos": linha["pontos"],
+        }
+        for linha in linhas
+    ]
+    return render_template("admin_pontos.html", recentes=recentes)
+
+
+@app.post("/admin/lancar")
+@admin_required
+def admin_lancar():
+    email = request.form.get("email", "").strip().lower()[:254]
+    valor = parse_valor(request.form.get("valor", "")[:20])
+    cliente = db().execute(
+        "SELECT id, nome, pontos FROM clientes WHERE email = ?", (email,)
+    ).fetchone()
+    if valor is None or not cliente:
+        flash("Confira o e-mail do cliente e o valor da compra (de R$ 0,01 a R$ 10.000,00).", "erro")
+        return redirect(url_for("admin_pontos"))
+    ganhos = int(valor)
+    total = cliente["pontos"] + ganhos
+    conn = db()
+    conn.execute("UPDATE clientes SET pontos = pontos + ? WHERE id = ?", (ganhos, cliente["id"]))
+    conn.execute(
+        "INSERT INTO compras (cliente_id, valor_centavos, pontos, criado_em) VALUES (?, ?, ?, ?)",
+        (cliente["id"], int(valor * 100), ganhos, int(time.time())),
+    )
+    conn.commit()
+    nivel = LEVELS[level_index(total)][0]
+    flash("%d pontos lançados para %s. Total: %d, nível %s." % (ganhos, cliente["nome"], total, nivel), "ok")
+    return redirect(url_for("admin_pontos"))
 
 
 init_db()
