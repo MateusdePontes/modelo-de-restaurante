@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Reservas{% endblock %}
+{% block content %}
+<h1>Reservas de mesa</h1>
+<p>Atendemos de terça a domingo, das 11h às 23h. Cada reserva guarda a mesa por 2 horas.</p>
+<ul class="top">
+<li>Tolerância de 15 minutos após o horário reservado.</li>
+<li>Confirme sua presença até 2 horas antes, senão a mesa é liberada automaticamente. Clientes Árvore têm mesa garantida e não são liberados.</li>
+<li>Grupos acima de 8 pessoas pagam sinal de R$ 30 por pessoa, em até 30 minutos, senão a reserva é liberada.</li>
+<li>Devolução do sinal ao cancelar: 100% com 24 horas ou mais de antecedência, 50% com 2 horas ou mais, e sem devolução depois disso.</li>
+<li>Clientes Raiz e Árvore reservam até 60 dias à frente e têm prioridade na lista de espera. Os demais, até 30 dias.</li>
+<li>Reserve com pelo menos 3 horas de antecedência, para até 10 pessoas.</li>
+</ul>
+{% if user %}
+{% if avisos %}
+<section class="card" aria-label="Avisos">
+<h2>Avisos</h2>
+<ul class="top">{% for a in avisos %}<li>{{ a["criado_em"]|quando }}: {{ a["texto"] }}</li>{% endfor %}</ul>
+<form method="post" action="{{ url_for('reservas_avisos_lidos') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn sec">Marcar como lidos</button>
+</form>
+</section>
+{% endif %}
+<form class="card" method="post" action="{{ url_for('reservas_criar') }}">
+<h2>Nova reserva</h2>
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<label>Data<input type="date" name="data" required min="{{ min_data }}" max="{{ max_data }}"></label>
+<label>Horário<select name="hora" required>{% for h in horarios %}<option value="{{ h }}">{{ h }}</option>{% endfor %}</select></label>
+<label>Número de pessoas (1 a 10)<input type="number" name="pessoas" required min="1" max="10" value="2"></label>
+<button class="btn">Reservar</button>
+<button class="btn sec" formaction="{{ url_for('reservas_espera') }}">Entrar na lista de espera</button>
+<p class="peq">Sem mesa no horário? Entre na lista de espera e avisamos quando abrir.</p>
+</form>
+<h2>Minhas reservas</h2>
+<section class="grade">
+{% for r in minhas %}
+<article class="card">
+<h3>{{ r["inicio"]|quando }}</h3>
+<p>{{ r["pessoas"] }} {{ "pessoa" if r["pessoas"] == 1 else "pessoas" }} · mesa de {{ r["mesa_lugares"] }} lugares</p>
+{% if r["sinal_centavos"] %}
+{% if r["sinal_pago"] %}
+<p>Sinal de R$ {{ r["sinal_centavos"]|dinheiro }} pago.</p>
+{% else %}
+<p>Sinal de R$ {{ r["sinal_centavos"]|dinheiro }} pendente. Pague até {{ r["prazo_sinal"]|quando }}.</p>
+{% if modo_teste %}
+<form method="post" action="{{ url_for('reservas_acao', rid=r['id'], acao='pagar') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn">Pagar sinal (modo de teste)</button>
+</form>
+{% else %}
+<p class="peq">O pagamento online ainda não está configurado. Combine com a casa pela <a href="{{ url_for('ajuda') }}">central de ajuda</a>.</p>
+{% endif %}
+{% endif %}
+{% endif %}
+<p class="peq">{% if r["confirmada"] %}Presença confirmada.{% elif r["garantida"] %}Mesa garantida (cliente Árvore).{% else %}Confirme sua presença até {{ r["prazo_confirmar"]|quando }}.{% endif %}</p>
+{% if r["pode_confirmar"] %}
+<form method="post" action="{{ url_for('reservas_acao', rid=r['id'], acao='confirmar') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn">Confirmar presença</button>
+</form>
+{% endif %}
+{% if r["sinal_pago"] %}<p class="peq">Cancelando agora, você recebe R$ {{ r["devolucao"]|dinheiro }} de volta ({{ r["percentual"] }}% do sinal).</p>{% endif %}
+<form method="post" action="{{ url_for('reservas_acao', rid=r['id'], acao='cancelar') }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn sec">Cancelar reserva</button>
+</form>
+</article>
+{% else %}
+<p class="peq">Você não tem reservas ativas.</p>
+{% endfor %}
+</section>
+{% if espera %}
+<h2>Minha lista de espera</h2>
+<section class="grade">
+{% for e in espera %}
+<article class="card">
+<h3>{{ e["inicio"]|quando }}</h3>
+<p>{{ e["pessoas"] }} {{ "pessoa" if e["pessoas"] == 1 else "pessoas" }}</p>
+<p class="peq">{{ "Abriu uma mesa! Reserve agora." if e["status"] == "avisado" else "Aguardando uma mesa abrir." }}</p>
+<form method="post" action="{{ url_for('reservas_espera_sair', eid=e['id']) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+<button class="btn sec">Sair da lista</button>
+</form>
+</article>
+{% endfor %}
+</section>
+{% endif %}
+{% else %}
+<p class="card">Para reservar, <a href="{{ url_for('fiel') }}">entre ou crie seu cadastro</a> no programa Fiel.</p>
+{% endif %}
+{% endblock %}

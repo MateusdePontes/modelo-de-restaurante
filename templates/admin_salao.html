@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Mapa do salão{% endblock %}
+{% block content %}
+<h1>Mapa do salão</h1>
+<p>{% for chave, nome in ESTADOS.items() %}<span class="tag">{{ nome }}: {{ contagem[chave] }}</span>{% endfor %}</p>
+<section class="mesas">
+{% for m in mesas %}
+<article class="mesa st-{{ m['estado'] }}">
+<h3>Mesa {{ m["numero"] }}</h3>
+<p class="peq">{{ m["lugares"] }} lugares</p>
+<p><b>{{ ESTADOS[m["estado"]] }}</b></p>
+<form method="post" action="{{ url_for('admin_salao_mesa', numero=m['numero']) }}">
+<input type="hidden" name="csrf" value="{{ csrf_token() }}">
+{% for chave, nome in ESTADOS.items() if chave != m["estado"] %}<button class="chip" name="estado" value="{{ chave }}">{{ nome }}</button>{% endfor %}
+</form>
+</article>
+{% endfor %}
+</section>
+<h2>Reservas das próximas 3 horas</h2>
+{% if proximas %}
+<ul class="top">{% for r in proximas %}<li>{{ r["inicio"]|quando }}: {{ r["nome"] }}, {{ r["pessoas"] }} pessoas, mesa de {{ r["mesa_lugares"] }} lugares</li>{% endfor %}</ul>
+{% else %}
+<p class="peq">Nenhuma reserva para as próximas horas.</p>
+{% endif %}
+{% endblock %}

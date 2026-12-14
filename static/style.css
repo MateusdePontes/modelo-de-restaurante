@@ -44,3 +44,9 @@ progress::-moz-progress-bar{background:var(--acento);border-radius:99px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--borda)}
 .btn:disabled{opacity:.6;cursor:not-allowed}
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;margin:1rem 0}
+.mesa{background:var(--card);border:1px solid var(--borda);border-left:8px solid var(--s);border-radius:12px;padding:.5rem .75rem}
+.mesa h3{margin:.25rem 0}
+.mesa form{display:flex;flex-wrap:wrap;gap:.25rem}
+.mesa .chip{min-height:36px;padding:.2rem .6rem;font-size:.8rem}
+.st-livre{--s:#1f9d55}.st-reservada{--s:#3b82f6}.st-ocupada{--s:#d64545}.st-conta_pedida{--s:#f2b705}

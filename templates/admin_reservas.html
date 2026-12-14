@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Reservas{% endblock %}
+{% block content %}
+<h1>Reservas</h1>
+<p><a href="{{ url_for('admin_salao') }}">Ver o mapa do salão</a>. A mesa só pode ser liberada 15 minutos depois do horário ou, se o cliente não confirmou, depois do prazo de confirmação. A casa também libera sozinha as reservas sem confirmação e sem sinal.</p>
+{% if reservas %}
+<div class="tabela">
+<table>
+<thead><tr><th>Quando</th><th>Cliente</th><th>Pessoas</th><th>Mesa</th><th>Sinal</th><th>Confirmada</th><th>Ações</th></tr></thead>
+<tbody>
+{% for r in reservas %}
+<tr>
+<td>{{ r["inicio"]|quando }}</td>
+<td>{{ r["nome"] }}</td>
+<td>{{ r["pessoas"] }}</td>
+<td>{{ r["mesa_lugares"] }} lugares</td>
+<td>{% if r["sinal_centavos"] %}R$ {{ r["sinal_centavos"]|dinheiro }} ({{ "pago" if r["sinal_pago"] else "pendente" }}){% else %}-{% endif %}</td>
+<td>{{ "Sim" if r["confirmada"] else ("Garantida" if r["garantida"] else "Não") }}</td>
+<td>
+{% if r["sinal_centavos"] and not r["sinal_pago"] %}
+<form method="post" action="{{ url_for('admin_reserva_acao', rid=r['id'], acao='sinal') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn sec">Sinal recebido</button></form>
+{% endif %}
+<form method="post" action="{{ url_for('admin_reserva_acao', rid=r['id'], acao='chegou') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn">Cliente chegou</button></form>
+{% if r["pode_liberar"] %}
+<form method="post" action="{{ url_for('admin_reserva_acao', rid=r['id'], acao='liberar') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn sec">Liberar mesa</button></form>
+{% endif %}
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="peq">Nenhuma reserva ativa.</p>
+{% endif %}
+<h2>Devoluções de sinal pendentes</h2>
+{% if devolucoes %}
+<div class="tabela">
+<table>
+<thead><tr><th>Reserva</th><th>Cliente</th><th>Devolver</th><th>Ação</th></tr></thead>
+<tbody>
+{% for d in devolucoes %}
+<tr><td>#{{ d["id"] }}</td><td>{{ d["nome"] }}</td><td>R$ {{ d["devolver_centavos"]|dinheiro }}</td>
+<td><form method="post" action="{{ url_for('admin_reserva_acao', rid=d['id'], acao='devolvido') }}"><input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="btn sec">Devolução feita</button></form></td></tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p class="peq">Nenhuma devolução pendente.</p>
+{% endif %}
+{% endblock %}

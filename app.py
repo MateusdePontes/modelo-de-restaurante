@@ -12,6 +12,8 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from cardapio import cardapio
 from entregas import registrar
+from reservas import registrar_reservas
+from salao import registrar_salao
 
 PROD = os.environ.get("RAIZ_ENV") == "production"
 DB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "raiz.db")
@@ -269,6 +271,8 @@ def admin_lancar():
 
 
 registrar(app, db, limited, admin_required)
+registrar_reservas(app, db, limited, admin_required, current_user, level_index)
+registrar_salao(app, db, admin_required)
 init_db()
 
 if __name__ == "__main__":
