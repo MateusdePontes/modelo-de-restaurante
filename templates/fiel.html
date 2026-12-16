@@ -8,7 +8,7 @@
 {% for nome, minimo, vantagem in levels %}
 <article class="card nivel lvl-{{ loop.index0 }}{% if idx == loop.index0 %} atual{% endif %}">
 <h2>{{ nome }}</h2>
-<p class="peq">{{ minimo }}{% if loop.last %} ou mais{% else %} a {{ levels[loop.index][1] - 1 }}{% endif %} pontos</p>
+<p class="peq">{{ "{:,}".format(minimo)|replace(",", ".") }}{% if loop.last %} ou mais{% else %} a {{ "{:,}".format(levels[loop.index][1] - 1)|replace(",", ".") }}{% endif %} pontos</p>
 <p>{{ vantagem }}</p>
 {% if idx == loop.index0 %}<p><b>Seu nível</b></p>{% endif %}
 </article>
@@ -33,6 +33,7 @@
 <button class="btn sec">Sair</button>
 </form>
 </section>
+{% include "_historico.html" %}
 {% else %}
 <section class="grade">
 <form class="card" method="post" action="{{ url_for('cadastro') }}">

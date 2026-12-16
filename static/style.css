@@ -50,6 +50,17 @@ th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--borda)}
 .mesa form{display:flex;flex-wrap:wrap;gap:.25rem}
 .mesa .chip{min-height:36px;padding:.2rem .6rem;font-size:.8rem}
 .st-livre{--s:#1f9d55}.st-reservada{--s:#3b82f6}.st-ocupada{--s:#d64545}.st-conta_pedida{--s:#f2b705}
-.tabela{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--borda)}
+.tag{display:inline-block;margin:0 .35rem .35rem 0;padding:.05rem .6rem;border:1px solid var(--borda);border-radius:99px;background:var(--card);font-size:.8rem;font-weight:600}
+.chip{min-height:44px;padding:.4rem 1rem;border:1px solid var(--borda);border-radius:99px;background:var(--card);color:var(--txt);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.chip.ativo{background:var(--acento);border-color:var(--acento);color:var(--sobre)}
+.filtros{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
+.cat h3{margin:1.5rem 0 .75rem;padding-bottom:.25rem;border-bottom:2px solid var(--acento)}
+.vitrine{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.prato{display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--borda);border-radius:12px}
+.prato[hidden]{display:none}
+.prato img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.prato .info{display:flex;flex-direction:column;flex:1;padding:.75rem 1rem 1rem}
+.prato h4{margin:0 0 .5rem;font-size:1.05rem;line-height:1.3}
+.prato .preco{margin-top:auto;padding-top:.5rem;font-size:1.1rem}
+.prato .tag{align-self:flex-start}
+.card form{margin-top:.5rem}

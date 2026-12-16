@@ -12,14 +12,7 @@
 </form>
 <h2>Últimos lançamentos</h2>
 {% if recentes %}
-<div class="tabela">
-<table>
-<thead><tr><th>Quando</th><th>Cliente</th><th>Compra</th><th>Pontos</th></tr></thead>
-<tbody>
-{% for r in recentes %}<tr><td>{{ r.quando }}</td><td>{{ r.nome }}</td><td>R$ {{ r.valor }}</td><td>{{ r.pontos }}</td></tr>{% endfor %}
-</tbody>
-</table>
-</div>
+{% include "_admin_recentes.html" %}
 {% else %}
 <p class="peq">Nenhum lançamento ainda.</p>
 {% endif %}
