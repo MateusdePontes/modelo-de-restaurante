@@ -21,7 +21,9 @@ As páginas `/entregador` e `/admin/...` não têm link no menu de propósito.
 
 - **Cardápio com fotos e filtros:** vegetariano, sem glúten e porção infantil. Sem foto, o prato mostra um desenho padrão.
 - **Programa Fiel:** níveis Broto, Raiz e Árvore, cadastro com e-mail, login e barra de progresso até o próximo nível.
-- **Acúmulo de pontos:** o dono informa o e-mail e o valor da compra, e cada R$ 1 vale 1 ponto. O nível sobe sozinho.
+- **Acúmulo de pontos:** o dono informa o e-mail e o valor da compra, e cada R$ 1 vale 1 ponto. O nível sobe sozinho, e o cliente recebe um aviso quando isso acontece (na caixa de avisos de `/reservas`).
+- **Histórico de compras:** a área Fiel lista as 50 compras mais recentes, com data, valor e pontos.
+- **Estorno:** em `/admin/pontos`, o dono desfaz um lançamento errado. Os pontos saem, o registro fica (marcado como estornado) e o cliente recebe um aviso.
 - **Página dos motoboys:** pedidos prontos com bairro, distância e valor da corrida, e botões de status (aceito, retirado, a caminho e entregue). O endereço do cliente só aparece depois que o pedido é aceito, com link para o mapa.
 - **Ganhos dos entregadores:** total de hoje e da semana, com bônus por horário de pico.
 - **Tema claro e escuro:** botão ◐ no topo. A escolha fica salva no navegador, e na primeira visita o site segue o tema do aparelho.
@@ -162,6 +164,5 @@ O modo de desenvolvimento é só para testes. Em um servidor real:
 - Pedido online: hoje os pedidos prontos são lançados pelo dono.
 - Reservas de mesa.
 - Confirmação de e-mail e recuperação de senha dos clientes (o entregador já troca a própria senha).
-- Histórico de compras para o cliente ver na área Fiel.
 - Painel completo do dono, com estoque e relatórios.
 - Limite de tentativas compartilhado entre vários servidores (hoje fica na memória de um só).

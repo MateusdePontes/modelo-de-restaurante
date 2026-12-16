@@ -50,3 +50,6 @@ th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--borda)}
 .mesa form{display:flex;flex-wrap:wrap;gap:.25rem}
 .mesa .chip{min-height:36px;padding:.2rem .6rem;font-size:.8rem}
 .st-livre{--s:#1f9d55}.st-reservada{--s:#3b82f6}.st-ocupada{--s:#d64545}.st-conta_pedida{--s:#f2b705}
+.tabela{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:.5rem;text-align:left;border-bottom:1px solid var(--borda)}

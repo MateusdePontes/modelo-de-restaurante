@@ -12,7 +12,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 from cardapio import cardapio
 from entregas import registrar
-from reservas import registrar_reservas
+from reservas import avisar, registrar_reservas
 from salao import registrar_salao
 
 PROD = os.environ.get("RAIZ_ENV") == "production"
@@ -46,6 +46,14 @@ EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,255}\.[^@\s]{2,}$")
 VALOR_RE = re.compile(r"^[0-9]{1,5}([.,][0-9]{1,2})?$")
 DUMMY_HASH = generate_password_hash("senha-falsa-para-igualar-o-tempo")
 HITS = defaultdict(list)
+
+
+def reais(centavos):
+    return "{:.2f}".format(centavos / 100).replace(".", ",")
+
+
+def quando_curto(momento):
+    return time.strftime("%d/%m/%Y %H:%M", time.localtime(momento))
 
 
 def level_index(points):
@@ -90,6 +98,9 @@ def init_db():
             "id INTEGER PRIMARY KEY, cliente_id INTEGER NOT NULL REFERENCES clientes(id), "
             "valor_centavos INTEGER NOT NULL, pontos INTEGER NOT NULL, criado_em INTEGER NOT NULL)"
         )
+        colunas = [linha[1] for linha in conn.execute("PRAGMA table_info(compras)")]
+        if "estornada_em" not in colunas:
+            conn.execute("ALTER TABLE compras ADD COLUMN estornada_em INTEGER NOT NULL DEFAULT 0")
 
 
 def csrf_token():
@@ -161,7 +172,23 @@ def index():
 def fiel():
     user = current_user()
     idx = level_index(user["pontos"]) if user else None
-    return render_template("fiel.html", user=user, levels=LEVELS, idx=idx)
+    historico = []
+    if user:
+        linhas = db().execute(
+            "SELECT valor_centavos, pontos, criado_em, estornada_em FROM compras "
+            "WHERE cliente_id = ? ORDER BY id DESC LIMIT 50",
+            (user["id"],),
+        ).fetchall()
+        historico = [
+            {
+                "quando": quando_curto(l["criado_em"]),
+                "valor": reais(l["valor_centavos"]),
+                "pontos": l["pontos"],
+                "estornada": bool(l["estornada_em"]),
+            }
+            for l in linhas
+        ]
+    return render_template("fiel.html", user=user, levels=LEVELS, idx=idx, historico=historico)
 
 
 @app.post("/fiel/cadastro")
@@ -230,15 +257,17 @@ def ajuda():
 @admin_required
 def admin_pontos():
     linhas = db().execute(
-        "SELECT c.valor_centavos, c.pontos, c.criado_em, k.nome FROM compras c "
+        "SELECT c.id, c.valor_centavos, c.pontos, c.criado_em, c.estornada_em, k.nome FROM compras c "
         "JOIN clientes k ON k.id = c.cliente_id ORDER BY c.id DESC LIMIT 10"
     ).fetchall()
     recentes = [
         {
+            "id": linha["id"],
             "quando": time.strftime("%d/%m %H:%M", time.localtime(linha["criado_em"])),
             "nome": linha["nome"],
-            "valor": "{:.2f}".format(linha["valor_centavos"] / 100).replace(".", ","),
+            "valor": reais(linha["valor_centavos"]),
             "pontos": linha["pontos"],
+            "estornada": bool(linha["estornada_em"]),
         }
         for linha in linhas
     ]
@@ -257,16 +286,55 @@ def admin_lancar():
         flash("Confira o e-mail do cliente e o valor da compra (de R$ 0,01 a R$ 10.000,00).", "erro")
         return redirect(url_for("admin_pontos"))
     ganhos = int(valor)
-    total = cliente["pontos"] + ganhos
     conn = db()
     conn.execute("UPDATE clientes SET pontos = pontos + ? WHERE id = ?", (ganhos, cliente["id"]))
     conn.execute(
         "INSERT INTO compras (cliente_id, valor_centavos, pontos, criado_em) VALUES (?, ?, ?, ?)",
         (cliente["id"], int(valor * 100), ganhos, int(time.time())),
     )
+    total = conn.execute("SELECT pontos FROM clientes WHERE id = ?", (cliente["id"],)).fetchone()["pontos"]
+    antes, depois = level_index(total - ganhos), level_index(total)
+    if depois > antes:
+        avisar(
+            conn,
+            cliente["id"],
+            "Parabéns! Você subiu para o nível %s do programa Fiel. Vantagens: %s." % (LEVELS[depois][0], LEVELS[depois][2]),
+        )
     conn.commit()
-    nivel = LEVELS[level_index(total)][0]
-    flash("%d pontos lançados para %s. Total: %d, nível %s." % (ganhos, cliente["nome"], total, nivel), "ok")
+    flash("%d pontos lançados para %s. Total: %d, nível %s." % (ganhos, cliente["nome"], total, LEVELS[depois][0]), "ok")
+    return redirect(url_for("admin_pontos"))
+
+
+@app.post("/admin/estorno/<int:cid>")
+@admin_required
+def admin_estorno(cid):
+    conn = db()
+    compra = conn.execute(
+        "SELECT cliente_id, pontos, valor_centavos FROM compras WHERE id = ? AND estornada_em = 0", (cid,)
+    ).fetchone()
+    if not compra:
+        flash("Lançamento não encontrado ou já estornado.", "erro")
+        return redirect(url_for("admin_pontos"))
+    # A condição estornada_em = 0 impede estorno duplo com dois cliques ao mesmo tempo.
+    cur = conn.execute(
+        "UPDATE compras SET estornada_em = ? WHERE id = ? AND estornada_em = 0", (int(time.time()), cid)
+    )
+    if not cur.rowcount:
+        conn.rollback()
+        flash("Lançamento não encontrado ou já estornado.", "erro")
+        return redirect(url_for("admin_pontos"))
+    conn.execute(
+        "UPDATE clientes SET pontos = MAX(pontos - ?, 0) WHERE id = ?", (compra["pontos"], compra["cliente_id"])
+    )
+    total = conn.execute("SELECT pontos FROM clientes WHERE id = ?", (compra["cliente_id"],)).fetchone()["pontos"]
+    avisar(
+        conn,
+        compra["cliente_id"],
+        "Um lançamento de R$ %s foi estornado e %d pontos foram retirados. Seu saldo agora é de %d pontos, nível %s."
+        % (reais(compra["valor_centavos"]), compra["pontos"], total, LEVELS[level_index(total)][0]),
+    )
+    conn.commit()
+    flash("Lançamento estornado: %d pontos retirados. O registro foi mantido." % compra["pontos"], "ok")
     return redirect(url_for("admin_pontos"))
 
 

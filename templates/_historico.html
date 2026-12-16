@@ -1,0 +1,27 @@
+<section class="card">
+<h2>Histórico de compras</h2>
+{% if historico %}
+<div class="tabela">
+<table>
+<thead><tr><th>Data</th><th>Valor</th><th>Pontos</th></tr></thead>
+<tbody>
+{% for h in historico %}
+<tr>
+<td>{{ h.quando }}</td>
+{% if h.estornada %}
+<td><s>R$ {{ h.valor }}</s></td>
+<td><s>+{{ h.pontos }}</s> <span class="peq">Estornada</span></td>
+{% else %}
+<td>R$ {{ h.valor }}</td>
+<td>+{{ h.pontos }}</td>
+{% endif %}
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<p class="peq">Mostramos as 50 compras mais recentes.</p>
+{% else %}
+<p>Nenhuma compra lançada ainda. Informe seu e-mail ao pagar para ganhar pontos.</p>
+{% endif %}
+</section>
